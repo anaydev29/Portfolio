@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-anay-dev.vercel.app/sitemap.xml
+Sitemap: https://anay.devintel.in/sitemap.xml
