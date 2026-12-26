@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Cursor from './components/Cursor'
 import Magnetic from './components/Magnetic'
 import PageWipe from './components/PageWipe'
+import Intro, { shouldPlayIntro } from './components/Intro'
 import Home from './pages/Home'
 import Projects from './pages/Projects'
 import Skills from './pages/Skills'
@@ -32,6 +33,8 @@ const META = {
 
 export default function App() {
   const location = useLocation()
+  const [intro, setIntro] = useState(shouldPlayIntro)
+  const endIntro = useCallback(() => setIntro(false), [])
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -48,16 +51,22 @@ export default function App() {
       <Cursor />
       <Magnetic />
       <PageWipe />
-      <Navbar />
-      <AnimatePresence mode="wait" initial={false}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/skills" element={<Skills />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </AnimatePresence>
+      <AnimatePresence>{intro && <Intro onDone={endIntro} />}</AnimatePresence>
+      {/* The site mounts after the intro, so its own animations are not hidden */}
+      {!intro && (
+        <>
+        <Navbar />
+        <AnimatePresence mode="wait" initial={false}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AnimatePresence>
+        </>
+      )}
     </>
   )
 }

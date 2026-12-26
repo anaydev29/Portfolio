@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import LogoSweep from './LogoSweep'
 
 /*
-  A sage curtain that sweeps up over the screen when you change page, then
-  lifts away. Timed to match the page exit (0.3s) so the swap happens while
-  the screen is covered. It does not run on first load or for reduced motion.
+  A quick logo animation when you change page. The screen is covered while the
+  old page leaves (0.3s), so the swap is hidden. It does not run on first load
+  (the intro does that) or for reduced motion.
 */
 export default function PageWipe() {
   const { pathname } = useLocation()
@@ -28,9 +29,11 @@ export default function PageWipe() {
       key={run}
       className="page-wipe"
       aria-hidden="true"
-      initial={{ y: '100%' }}
-      animate={{ y: ['100%', '0%', '0%', '-100%'] }}
-      transition={{ duration: 0.85, times: [0, 0.35, 0.45, 1], ease: ['easeIn', 'linear', 'easeOut'] }}
-    />
+      initial={{ opacity: 0 }}
+      animate={{ opacity: [0, 1, 1, 0] }}
+      transition={{ duration: 1.2, times: [0, 0.15, 0.8, 1] }}
+    >
+      <LogoSweep speed={2.2} />
+    </motion.div>
   )
 }

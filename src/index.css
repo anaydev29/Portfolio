@@ -202,14 +202,32 @@ button {
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.6rem;
-  letter-spacing: -0.03em;
+  display: flex;
 }
 
-.logo span {
-  color: var(--red);
+.logo img {
+  height: 56px;
+  width: auto;
+}
+
+/* Opening logo animation */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.intro-logo {
+  display: grid;
+  width: min(420px, 75vw);
+}
+
+.intro-logo img {
+  grid-area: 1 / 1;
+  width: 100%;
 }
 
 .nav-links {
@@ -1105,20 +1123,12 @@ button {
   position: fixed;
   inset: 0;
   z-index: 100;
+  display: grid;
+  place-items: center;
   pointer-events: none;
-  will-change: transform;
-  background: var(--sage-dark);
-  border-radius: 50% 50% 0 0 / 14% 14% 0 0;
+  background: var(--bg);
 }
 
-.page-wipe::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  border-radius: 50%;
-  background: var(--red);
+.page-wipe .intro-logo {
+  width: min(280px, 60vw);
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import logo from '../assets/logo.webp'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -37,7 +38,7 @@ export default function Navbar() {
       <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="container nav-inner">
           <Link to="/" className="logo" aria-label="Anay Shivhare home">
-            anay<span>.</span>
+            <img src={logo} alt="" />
           </Link>
 
           <ul className="nav-links" aria-label="Main">
