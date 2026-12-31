@@ -12,7 +12,7 @@ export const projects = [
       'A developer intelligence platform that collects public data from GitHub, Stack Overflow, Hacker News and dev.to every day and scores 87 technologies. It has rankings, a skill-gap finder, side-by-side comparisons and trending repos. My main session project.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'Tailwind CSS', 'GitHub Actions'],
     github: 'https://github.com/anaydev29/DevIntel',
-    live: '', // README says the live demo is "coming soon": add the link here when it is up
+    live: 'https://devintel.in/',
   },
   {
     id: 'crop-insurance-dapp',
