@@ -1,8 +1,9 @@
 {
   "name": "Anay Shivhare",
   "short_name": "Anay",
+  "id": "/",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#F6F4EE",
   "theme_color": "#F6F4EE",
   "icons": [
